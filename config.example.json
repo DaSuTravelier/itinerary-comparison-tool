@@ -1,0 +1,26 @@
+{
+    "integration": "flixbus",
+    "search": {
+        "pax": "1",
+        "departures": "AUCANCB4",
+        "arrivals": "AUSYDSDN",
+        "departure_date": "2026-03-15",
+        "locale": "en"
+    },
+    "max_pairs": 3,
+    "booking_data": {
+        "email": "test@example.com",
+        "mobile_phone": "+1234567890",
+        "passengers": [
+            {
+                "first_name": "John",
+                "last_name": "Doe",
+                "dob": "1990-01-15"
+            }
+        ],
+        "additional_fields": {
+            "points_pickup": "Pickup Point 1",
+            "points_dropoff": "Dropoff Point 1"
+        }
+    }
+}

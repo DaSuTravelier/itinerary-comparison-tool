@@ -1,0 +1,5 @@
+api_responses.log
+comparison_report.html
+__pycache__/
+*.pyc
+.DS_Store
