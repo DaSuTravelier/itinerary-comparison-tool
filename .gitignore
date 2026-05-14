@@ -1,5 +1,6 @@
 api_responses.log
 comparison_report.html
+config.json
 __pycache__/
 *.pyc
 .DS_Store

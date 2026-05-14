@@ -29,26 +29,34 @@ LOG_PATH = os.path.join(SCRIPT_DIR, "api_responses.log")
 REPORT_PATH = os.path.join(SCRIPT_DIR, "comparison_report.html")
 
 API_URL = "https://api.travelier.com/v1/tc_automation/itineraries"
-API_KEY = "ZqDo5101vT3aqCNlvtB2d9frYJNsb3tT7DWKjEcE"
+API_KEY = None  # Populated by load_config()
 
 TC_PREFIX = "FLIXBUSF"
 X_PREFIX = "FLIXBUSX"
 NORM_PREFIX = "FLIXBUS_"
 XGO_ID_MARKER = "xKB2TLpL"
 
-ITINERARY_DETAIL_HEADERS = {
-    "x-api-key": API_KEY,
-    "Content-Type": "application/json",
-    "x-correlation-id": "coorelationid-from-client",
-    "x-travelier-version": "2023-07-01",
-}
+
+def _itinerary_detail_headers():
+    return {
+        "x-api-key": API_KEY,
+        "Content-Type": "application/json",
+        "x-correlation-id": "coorelationid-from-client",
+        "x-travelier-version": "2023-07-01",
+    }
+
 
 BOOKINGS_URL = "https://api.travelier.com/v1/tc_automation/bookings"
-BOOKING_HEADERS = {
-    "x-api-key": API_KEY,
-    "Content-Type": "application/json",
-    "x-travelier-version": "2023-07-01",
-}
+
+
+def _booking_headers():
+    return {
+        "x-api-key": API_KEY,
+        "Content-Type": "application/json",
+        "x-travelier-version": "2023-07-01",
+    }
+
+
 SERVER_PORT = 8787
 
 
@@ -69,8 +77,16 @@ def _kill_port(port):
 
 
 def load_config():
+    global API_KEY
     with open(CONFIG_PATH, "r") as f:
-        return json.load(f)
+        config = json.load(f)
+    api_key = config.get("api_key")
+    if not api_key:
+        raise ValueError(
+            "'api_key' missing from config.json. Add your Travelier API key under the 'api_key' field."
+        )
+    API_KEY = api_key
+    return config
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # LOGGING — raw API responses written to api_responses.log
@@ -125,7 +141,7 @@ def fetch_search(params):
 
 def fetch_itinerary_detail(itinerary_id, label=""):
     url = f"{API_URL}/{itinerary_id}"
-    req = urllib.request.Request(url, headers=ITINERARY_DETAIL_HEADERS)
+    req = urllib.request.Request(url, headers=_itinerary_detail_headers())
     data = _api_call(req)
     log_response(f"DETAIL: {label} — id={itinerary_id[:70]}...", url, data)
     return data
@@ -154,7 +170,7 @@ def make_booking(booking_token, seat_id, booking_data_template):
     }
     payload = json.dumps(body).encode("utf-8")
     req = urllib.request.Request(
-        BOOKINGS_URL, data=payload, headers=BOOKING_HEADERS, method="POST"
+        BOOKINGS_URL, data=payload, headers=_booking_headers(), method="POST"
     )
     resp, err = _api_call_safe(req)
     return resp, err, body
