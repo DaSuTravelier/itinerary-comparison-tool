@@ -45,7 +45,9 @@ Each comparison pair shows:
    cp config.example.json config.json
    ```
 
-3. Edit `config.json` with your search parameters (see Configuration below).
+3. Edit `config.json` — set your `api_key` and search parameters (see Configuration below).
+
+   > **Note:** `config.json` is gitignored. Your API key stays local and is never committed.
 
 ## Configuration
 
@@ -53,6 +55,7 @@ All settings are in `config.json`. Here is a full example:
 
 ```json
 {
+    "api_key": "YOUR_TRAVELIER_API_KEY_HERE",
     "integration": "flixbus",
     "search": {
         "pax": "1",
@@ -84,6 +87,7 @@ All settings are in `config.json`. Here is a full example:
 
 | Field | Required | Description |
 |-------|----------|-------------|
+| `api_key` | Yes | Travelier API key (`x-api-key` header). Kept local — `config.json` is gitignored. |
 | `integration` | No | `"flixbus"` (default) or `"deonibus"`. Determines source detection and matching strategy. |
 | `search.pax` | Yes | Number of passengers (as string). |
 | `search.departures` | Yes | Departure station code (e.g. `"AUCANCB4"`). |
@@ -148,7 +152,7 @@ Double-click `Run Comparison.command` in Finder. It opens a terminal, runs the c
 
 ```
 ├── compare.py              # Main script — API calls, matching, diffing, report generation, local server
-├── config.json             # Your active configuration (gitignored pattern: keep yours local)
+├── config.json             # Your active configuration — contains api_key (gitignored, keep local)
 ├── config.example.json     # Example configuration for reference
 ├── Run Comparison.command  # macOS double-click launcher
 ├── .gitignore

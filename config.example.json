@@ -1,4 +1,5 @@
 {
+    "api_key": "YOUR_TRAVELIER_API_KEY_HERE",
     "integration": "flixbus",
     "search": {
         "pax": "1",
